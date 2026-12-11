@@ -376,7 +376,9 @@ function loadQuestion(index) {
     const question = dataSoal[index];
 
     questionNumber.textContent = `Soal ${index + 1} dari ${totalQuestions}`;
-    questionText.innerHTML = question.soal;
+    
+questionText.innerHTML = question.question;
+
 
     if (question.gambar) {
         questionImage.src = question.gambar;
@@ -469,7 +471,8 @@ function showFeedbackAndHighlight(question, selectedOption) {
         <h3>${isCorrect ? "Selamat, Jawaban Anda Benar!" : "Maaf, Jawaban Anda Salah."}</h3>
         <p>Jawaban yang benar adalah <strong>${question.jawaban}</strong>.</p>
         <h4>Pembahasan:</h4>
-        <p>${question.rationale}</p>
+        <p>${question.pembahasan}</p>
+
     `;
 
     document.getElementsByName(`q${question.id}`).forEach(radio => {
